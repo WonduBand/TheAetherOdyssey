@@ -1828,6 +1828,365 @@
     .text-head .th-title { letter-spacing: 0.06em; }
     .lyric-section .sec-lines { font-size: 1.08rem; }
   }
+
+  /* ── Archive instrumentation ── */
+  body::before { background: repeating-linear-gradient(0deg,transparent 0 3px,#abdfff08 3px 4px); }
+  body::after { opacity: .38; }
+  .topbar { padding: .68rem 1.25rem; gap: .75rem; }
+  .topbar-brand, .view-actions, .flight-brand, .topbar-stamp {
+    display:flex; align-items:center; gap:.68rem;
+  }
+  .topbar-title { font-size:1.13rem; letter-spacing:.24em; line-height:1.15; }
+  .topbar-sub { font-size:.66rem; letter-spacing:.12em; color:color-mix(in srgb,var(--accent-pale) 65%,#8496aa); margin-top:.12rem; }
+  .insignia { width:2.55rem; height:2.55rem; flex:none; color:var(--accent); filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 41%,transparent)); }
+  .topbar-stamp { font-size:.74rem; letter-spacing:.24em; animation:none; }
+  .topbar-stamp svg { filter:drop-shadow(0 0 5px currentColor); }
+  .view-btn, .fullscreen-btn {
+    display:inline-flex; align-items:center; justify-content:center; gap:.52rem;
+    color:var(--accent-pale); height:2.35rem; padding:0 .86rem; cursor:pointer;
+    border:1px solid color-mix(in srgb,var(--accent) 48%,transparent);
+    background:color-mix(in srgb,var(--accent) 9%,#050b17cd);
+    border-radius:4px; font: .78rem 'Share Tech Mono',monospace;
+    text-transform:uppercase; letter-spacing:.12em; transition:background .22s,box-shadow .22s;
+  }
+  .view-btn svg, .fullscreen-btn svg, .mp-btn svg, .chart-head svg {
+    width:1.25rem; height:1.25rem; stroke:currentColor; stroke-width:1.55;
+    stroke-linejoin:round; stroke-linecap:round; fill:none;
+  }
+  .view-btn svg { color:var(--accent); }
+  .fullscreen-btn { padding:0; width:2.35rem; background:transparent; color:var(--accent); }
+  .fullscreen-btn[hidden] {display:none;}
+  .fullscreen-btn svg { width:1rem;height:1rem; }
+  .view-btn:hover, .view-btn[aria-expanded=true] {
+    background:color-mix(in srgb,var(--accent) 22%,#040914);
+    border-color:var(--accent); box-shadow:0 0 16px color-mix(in srgb,var(--accent) 17%,transparent);
+  }
+  .album-tab {
+    background-image:linear-gradient(180deg,#04081a00 25%,#01051133 48%,#010613f0 100%),var(--tab-cover);
+    background-position:50% 62%; color:#f8fbff; border-color:#91afce48;
+    border-radius:3px; isolation:isolate; text-align:left;
+  }
+  .album-tab .title-text {
+    visibility:visible; position:absolute; bottom:.28rem; left:.46rem; right:.3rem;
+    font:700 .77rem/1.1 'Rajdhani',sans-serif; text-shadow:0 1px 3px #000,0 1px 5px #000;
+    color:white; letter-spacing:.105em; text-overflow:ellipsis;
+  }
+  .album-tab .num {
+    position:absolute; display:grid; place-items:center; left:.32rem; top:.3rem; right:auto;
+    padding:.1rem .27rem; min-width:1.2rem; height:1.15rem; font-size:.69rem; letter-spacing:.03em;
+    color:#fff; font-weight:400; background:#020716bf; border-radius:2px;
+  }
+  .album-tab[class*="active-"] { border-color:var(--accent); box-shadow:0 0 10px color-mix(in srgb,var(--accent) 24%,transparent); }
+  .album-tab[class*="active-"] .num { color:var(--bg); background:var(--accent); text-shadow:none; }
+  .album-tab[class*="active-"]::after { background:transparent; box-shadow:inset 0 0 0 1px var(--accent); }
+  .track-row .t-title { color:#c8d3df; font-size:.905rem; font-weight:600; letter-spacing:.045em; }
+  .track-row .t-num { font-size:.72rem; color:color-mix(in srgb,var(--accent) 55%,#8c9aaa); min-width:1.25rem; }
+  .track-row .t-inst { font-size:.6rem; color:var(--accent-pale); }
+  .row-play-btn { color:var(--accent-pale); border-color:color-mix(in srgb,var(--accent) 34%,transparent); }
+  .sidebar-foot { font-size:.74rem; color:color-mix(in srgb,var(--accent-pale) 63%,#8794a2); }
+  .cover-row .c-icon { display:flex; }
+  .cover-row .c-label { font-size:.855rem; }
+  .cover-row.active { border-color:color-mix(in srgb,var(--accent) 62%,transparent); background:linear-gradient(105deg,color-mix(in srgb,var(--accent) 19%,var(--bg)),var(--bg-panel)); }
+  .cover-row:focus-visible, .track-row:focus-visible { outline-offset:-2px; }
+  .text-head { padding:.85rem 1.15rem; gap:.65rem; }
+  .th-copy { flex:1; min-width:0; }
+  .text-head .th-num { font-size:.685rem; color:var(--accent); margin-bottom:.16rem; letter-spacing:.17em; }
+  .text-head .th-title {
+    max-width:100%; letter-spacing:.085em; line-height:1.12; font-size:1.38rem;
+    border:0; padding:0; box-shadow:none; white-space:normal; overflow-wrap:anywhere; text-wrap:balance;
+  }
+  .text-head .th-badge { display:none !important; }
+  .text-nav-btn { border-radius:50%; width:2rem; height:2rem; color:var(--accent-pale); display:grid;place-items:center; }
+  .text-nav-btn .icon-tri-right, .row-play-btn .icon-tri-right, .mp-btn .icon-tri-right { margin-left:.15rem; }
+  .text-head .th-play-btn { background:var(--accent); border-color:var(--accent); color:#030817; }
+  .text-head .th-play-btn:hover:not(:disabled) { color:var(--bg); background:var(--accent-pale); }
+  .text-body { padding:1.15rem 1.4rem 1rem; scrollbar-width:thin; }
+  .album-overview { padding:.1rem 0 0; }
+  .ao-tagline { color:#f1f7ff; font: italic 600 1.19rem/1.33 'Rajdhani',sans-serif; margin-bottom:1rem; }
+  .ao-intro { color:#d5deeb; font:400 1.065rem/1.44 'Rajdhani',sans-serif; letter-spacing:.012em;
+    padding:.02rem 0 .02rem .95rem; margin-bottom:1.3rem; background:none; }
+  .ao-meta {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem .72rem;
+    padding:1.15rem 0; border-top:1px solid var(--border); margin:0;
+  }
+  .ao-meta div { font-size:.68rem; color:#99abc3; letter-spacing:.14em; }
+  .ao-meta span { font-size:.825rem; color:var(--accent-pale); letter-spacing:.035em; margin-top:.28rem; }
+  .sec-label {font-size:.72rem;letter-spacing:.18em;}
+  .lyric-section .sec-lines {text-shadow:0 0 10px color-mix(in srgb,var(--accent-pale) 24%,transparent);}
+  .mini-player .mp-vol-btn svg { width:1.1rem; height:1.1rem; }
+  .cover-title { text-wrap:balance; overflow-wrap:anywhere; }
+  .cover-pane-inner { isolation:isolate; }
+  .drift-field { position:absolute; width:100%;height:100%;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen; }
+  .cover-img-wrap:has(.clip-video.active) .drift-field { visibility:hidden; }
+  @media(min-width:981px){
+    .app-main { margin:clamp(.65rem,1.8vh,1.45rem) clamp(.8rem,1.55vw,2rem); --rail-w:clamp(2rem,2.95vw,3rem); }
+    .sidebar,.cover-pane,.text-pane {border-radius:7px;}
+    .album-tabs { gap:.45rem; padding:.78rem; }
+    .album-tab { height:clamp(3.2rem,7.2vh,4.7rem); }
+    .track-row { padding-block:clamp(.26rem,calc(2.55vh - 15px),.65rem); }
+    .rail-label {font-size:.61rem;opacity:.78;}
+    .cover-top { display:none; }
+    .cover-img-wrap { overflow:hidden; }
+    .cover-img { scale:1.035; transform-origin:50% 22%; opacity:1; }
+    .cover-img.swap { opacity:0; }
+    .cover-img-wrap .drift-field { height:min(100cqw,100cqh); }
+    .cover-img-wrap::after { opacity:calc(.26 + var(--beat)*.66); }
+    .cover-scrim { pointer-events:none; background:linear-gradient(to top,#01040de8,transparent 43%); }
+    .cover-content {
+      justify-content:flex-end; padding:0; pointer-events:none;
+      min-height:0; position:absolute; inset:0; display:flex;
+    }
+    .cover-bottom {
+      position:relative; padding:1.35rem clamp(1.45rem,5.8cqw,3rem) 1.18rem; pointer-events:auto;
+      background:linear-gradient(172deg, color-mix(in srgb,var(--bg-panel) 86%,transparent),#02050bf5);
+      border-top:1px solid color-mix(in srgb,var(--accent) 48%,transparent);
+      max-height:57%; overflow:auto; scrollbar-width:thin; scrollbar-color:var(--border) transparent;
+    }
+    .cover-bottom::before {
+      content:'';position:absolute;left:8%;top:0;width:24%;height:2px;
+      background:var(--accent);box-shadow:0 0 9px var(--accent);
+    }
+    .cover-eyebrow {color:var(--accent); font-size:.72rem; letter-spacing:.21em; line-height:1.35; margin-bottom:.57rem;}
+    .cover-title {font-size:clamp(2.15rem,9.3cqw,4rem); letter-spacing:.09em; padding:0; text-shadow:0 0 19px color-mix(in srgb,var(--accent) 50%,transparent);}
+    .cover-title::before,.cover-title::after { display:none; }
+    .cover-title.long { font-size:clamp(1.65rem,6.6cqw,3rem); }
+    .cover-tagline { color:#e4e9f1; font-size:.78rem; line-height:1.5; letter-spacing:.11em; }
+    .cover-meta {display:none;}
+    .cover-song-note { font:400 1.04rem/1.4 'Rajdhani',sans-serif; letter-spacing:.02em; color:#d2dfef; }
+    .cover-pulse {height:clamp(48px,7.7vh,85px);margin-top:.64rem;}
+    .cover-clip-btn { right:1.4rem;bottom:max(calc(100cqh - min(100cqw,100cqh) + 1.3rem),calc(var(--caption-height,0px) + 1rem)); }
+    .cover-pane-inner:has(.clip-video.active) .cover-clip-btn { bottom:1.45rem; }
+    .cover-pane-inner:has(.clip-video.active) .cover-bottom { pointer-events:none; }
+    .cover-pane:not(.track-selected) .cover-bottom { min-height:min(40cqh, max(0px,100cqh - 100cqw)); display:flex; flex-direction:column; justify-content:center; }
+    .app-main[data-lyrics-collapsed] .cover-meta {display:flex;gap:.45rem 1.2rem;font-size:.73rem;}
+    @container (max-height:650px) {
+      .cover-bottom { padding-block:.9rem; }
+      .cover-tagline { display:none; }
+      .cover-song-note { font-size:1rem; }
+    }
+  }
+  @media(max-width:980px){
+    .topbar { gap:.28rem; padding:.42rem .68rem; padding-top:calc(.42rem + env(safe-area-inset-top)); }
+    .topbar-stamp {display:none;}
+    .topbar-brand { gap:.4rem; }
+    .insignia {width:2rem;height:2rem;}
+    .topbar-title {font-size:.93rem;letter-spacing:.12em;}
+    .view-actions {gap:.4rem;}
+    .view-btn {font-size:.73rem;letter-spacing:.07em;padding:0 .55rem;gap:.33rem;}
+    .view-btn svg {width:1.1rem;}
+    .album-tab .title-text { font-size:.65rem; letter-spacing:.05em; left:3px;right:3px;white-space:normal;text-align:center; }
+    .album-tab {background-position:center 55%;background-size:auto 126%;}
+    .mobile-tab-btn{font-size:.66rem;}
+    .text-body {padding:1rem;}
+    .text-head {gap:.44rem; padding:.8rem;}
+    .text-head .th-title {font-size:1.17rem;}
+    .cover-row {display:flex;margin:.23rem .55rem .28rem;padding:.57rem .8rem;}
+    .cover-meta {font-size:.66rem;letter-spacing:.07em;}
+    .cover-song-note {font-size:1rem;font-family:'Rajdhani',sans-serif;}
+    .cover-content {background:linear-gradient(to bottom,#01050a,var(--bg-panel));}
+    .app-main[data-view=tracks] .sidebar {background:linear-gradient(180deg,color-mix(in srgb,var(--bg-panel) 82%,transparent),var(--bg) 72%);}
+    .track-row .t-title {font-size:.97rem;}
+  }
+  @media(max-width:370px){
+    .topbar .insignia {width:1.54rem;}
+    .topbar-title {font-size:.8rem;letter-spacing:.065em;}
+    .view-btn {font-size:.68rem;padding:0 .42rem;}
+    .topbar .view-btn svg {display:none;}
+  }
+  /* ── Interactive saga map ── */
+  .saga-chart {margin-top:1.12rem; padding-bottom:.5rem;}
+  .chart-head {display:flex;align-items:center;gap:.55rem;color:var(--accent-pale);font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;}
+  .chart-head svg {width:1.15rem;height:1.15rem; color:var(--accent); fill:var(--bg); }
+  .chart-hint {margin-left:auto;font-size:.7rem;letter-spacing:.08em;color:var(--accent);}
+  .chart-field {
+    position:relative; isolation:isolate; container-type:inline-size; margin-top:.8rem; aspect-ratio:420/220;
+    background:radial-gradient(ellipse at 42% 52%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 74%);
+    border-block:1px solid color-mix(in srgb,var(--accent) 16%,transparent);
+  }
+  .chart-field canvas,.chart-line {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+  .chart-line { z-index:-1; color:var(--accent); }
+  .transmission { animation:traceRoute 9s linear infinite;filter:drop-shadow(0 0 3px currentColor); }
+  @keyframes traceRoute { to { stroke-dashoffset:-100; } }
+  .waypoint {
+    position:absolute; width:max(42px,var(--orbit)); height:max(42px,var(--orbit)); transform:translate(-50%,-50%);
+    cursor:pointer; padding:0; border:0; border-radius:50%; color:var(--star); background:transparent;
+  }
+  .waypoint span {
+    position:absolute;top:calc(50% + var(--orbit)/2 + 3px);left:50%;transform:translateX(-50%);
+    text-transform:uppercase;color:#b6cbe2;letter-spacing:.08em;font:clamp(.61rem,3cqw,.82rem) 'Share Tech Mono',monospace;
+    text-shadow:0 1px 4px #000,0 0 3px #000;white-space:nowrap; padding:.2rem;
+  }
+  .waypoint:nth-of-type(2) span,.waypoint:nth-of-type(4) span,.waypoint:nth-of-type(6) span {
+    top:auto;bottom:calc(50% + var(--orbit)/2 + 3px);
+  }
+  .waypoint::before,.waypoint::after {
+    content:'';width:var(--orbit);height:var(--orbit);position:absolute;inset:0;margin:auto;opacity:0;
+    border-radius:50%;border:1px solid;transition:opacity .2s; box-shadow:0 0 12px color-mix(in srgb,var(--star) 48%,transparent);
+  }
+  .waypoint:is(:hover,:focus-visible,[aria-current]) span {color:var(--star); text-shadow:0 0 9px currentColor;}
+  .waypoint:is(:hover,:focus-visible,[aria-current])::before {opacity:1;}
+  .waypoint[aria-current]::after {animation:beacon 3.2s ease-out infinite;}
+  @keyframes beacon {from {transform:scale(.9);opacity:.85;} 85%,100% {transform:scale(1.65);opacity:0;}}
+
+  /* ── Panoramic listening view ── */
+  .flight {
+    position:fixed; inset:0; width:100%;height:100%;max-width:none;max-height:none; margin:0;
+    border:0;background:transparent;color:#fff;isolation:isolate;overflow:hidden;
+    --edge:clamp(1.05rem,3.8vw,4rem); --energy:0;
+  }
+  .flight::backdrop {background:transparent;}
+  .in-flight .app,.in-flight .fx-spot {visibility:hidden;}
+  .flight[open] {display:flex;flex-direction:column;justify-content:space-between;animation:openFlight .58s both;}
+  .flight-scene, .flight-plate, .flight-glass {position:absolute;inset:0;pointer-events:none;}
+  .flight-scene {inset:-3%;z-index:-3;}
+  .flight-plate {
+    background-position:center 42%;background-repeat:no-repeat;background-size:cover;
+    opacity:0;transition:opacity 1.15s ease;
+  }
+  .flight-plate.visible {opacity:1;animation:approach 35s ease-in-out infinite alternate;}
+  .flight .drift-field {z-index:-2;}
+  .flight-glass {
+    z-index:-1;
+    background:linear-gradient(180deg,#01040bd9,transparent 23%,transparent 42%,#01030a96 70%,#01040bfa),
+               radial-gradient(ellipse at 50% 42%,transparent 38%,#0206159c);
+  }
+  .flight-glass::before {
+    content:'';position:absolute;inset:0;opacity:calc(.16 + var(--energy)*.58);
+    background:radial-gradient(ellipse at 50% 60%,transparent 52%,color-mix(in srgb,var(--accent) 45%,transparent));
+  }
+  .flight-glass::after {
+    content:'';position:absolute;inset:20% 1.5%;opacity:.55;
+    background:repeating-linear-gradient(0deg,var(--accent-pale) 0 1px,transparent 1px 14px) left center/6px 100% no-repeat,
+               repeating-linear-gradient(0deg,var(--accent-pale) 0 1px,transparent 1px 14px) right center/6px 100% no-repeat;
+    mask-image:linear-gradient(transparent,black,transparent);
+  }
+  @keyframes openFlight {from{opacity:0;}to{opacity:1;}}
+  @keyframes approach {from{transform:scale(1);}to{transform:scale(1.11);}}
+  .flight-header {display:flex;align-items:center;justify-content:space-between;gap:.45rem;
+    padding:calc(1.25rem + env(safe-area-inset-top)) var(--edge) .9rem;}
+  .flight-brand {text-shadow:0 1px 9px #010613;}
+  .flight-header .view-btn {background-color:#020915aa;}
+  .flight-deck {width:min(90%,58rem); margin:0 auto; text-align:center;
+    padding-bottom:calc(clamp(1rem,4.7vh,4rem) + env(safe-area-inset-bottom)); text-shadow:0 1px 8px #000;}
+  .flight-caption {font: .85rem/1.45 'Share Tech Mono',monospace;text-transform:uppercase;letter-spacing:.22em;color:var(--accent-pale);}
+  .flight-deck h1 {
+    font:700 clamp(2.4rem,min(6vw,8.5vh),6.4rem)/1 'Rajdhani',sans-serif; letter-spacing:.09em;
+    text-transform:uppercase; margin:.48rem 0 0; overflow-wrap:anywhere; text-wrap:balance;
+    text-shadow:0 2px 20px #000,0 0 32px color-mix(in srgb,var(--accent) 42%,transparent);
+  }
+  .flight .cover-pulse {width:100%;height:clamp(44px,9vh,118px);margin:0 auto .25rem;mix-blend-mode:screen;}
+  .flight-controls {display:flex;justify-content:center;align-items:center;gap:1.55rem;margin-top:.7rem;}
+  .flight .mp-btn {height:2.9rem;width:2.9rem;color:var(--accent-pale);background:#05101c77;border-color:var(--accent);}
+  .flight .mp-btn:hover {background:color-mix(in srgb,var(--accent) 24%,#030714);}
+  .flight .mp-btn:disabled {opacity:.3;cursor:default;}
+  #flightPlay {color:var(--bg);background:var(--accent-pale); width:4rem;height:4rem;box-shadow:0 0 24px color-mix(in srgb,var(--accent) 45%,transparent);}
+  #flightPlay .icon {scale:1.65;}
+  .flight-seek {display:flex;align-items:center;gap:1rem;max-width:38rem;margin:auto;color:var(--accent-pale);font-size:.875rem;}
+  #flightPosition {appearance:none;height:1.5rem;min-width:0;flex:1;background:
+    linear-gradient(to right,var(--accent) var(--fill),#e2f0ff52 var(--fill)) center/100% 3px no-repeat; cursor:pointer;}
+  #flightPosition::-webkit-slider-thumb {appearance:none;width:.78rem;height:.78rem;border-radius:50%;background:white;box-shadow:0 0 10px var(--accent);}
+  #flightPosition::-moz-range-thumb {width:.78rem;height:.78rem;border:none;border-radius:50%;background:white;}
+  #flightPosition:disabled {opacity:.46;cursor:default;}
+  .flight-volume {display:flex;gap:.6rem;align-items:center;position:absolute;right:var(--edge);bottom:6vh;}
+  .flight-volume input {width:6.25rem;}
+  .flight-volume button {border:none;}
+  .flight-text {
+    position:relative; flex:1; min-height:0; width:min(90%,36rem); margin:.6rem auto 1.3rem; padding:1.5rem;
+    overflow:auto; background:#020811db; border-block:1px solid var(--accent); scrollbar-width:thin;
+    backdrop-filter:blur(14px); overscroll-behavior:contain;
+  }
+  .flight-text .album-overview {padding-bottom:0;}
+  .flight-text .track-note {display:block;font:1rem/1.5 'Rajdhani',sans-serif;margin-bottom:1.5rem;}
+  .reading .flight-deck h1 {font-size:clamp(1.4rem,4vh,2.4rem);}
+  .reading .cover-pulse {height:3rem;}
+  .reading .flight-deck {padding-bottom:calc(1rem + env(safe-area-inset-bottom));}
+  @media(max-width:800px){
+    .flight-volume input{display:none;}
+    .flight-volume{bottom:calc(1.55rem + env(safe-area-inset-bottom));}
+    .flight-deck {padding-bottom:calc(1rem + env(safe-area-inset-bottom));}
+    .flight-brand .topbar-title {font-size:.91rem;}
+    .flight-caption {font-size:.74rem;letter-spacing:.11em;}
+    .flight .mp-btn {width:2.65rem;height:2.65rem;}
+    #flightPlay {width:3.75rem;height:3.75rem;}
+    .flight-controls{gap:1.1rem;}
+    .flight-text {margin:.3rem auto .7rem;padding:1rem;}
+    .reading .flight-signal {display:none;}
+  }
+  @media(max-width:480px){
+    .flight-header {padding-top:calc(.75rem + env(safe-area-inset-top));}
+    .flight-brand .topbar-title {font-size:.81rem; max-width:6.3rem;white-space:normal;}
+    .flight-brand {gap:.32rem;}
+    .flight-deck h1 {font-size:clamp(1.68rem,9vw,2.8rem);}
+    .flight-volume{right:.45rem;}
+    .flight-plate{background-position:center;}
+  }
+  @media(max-height:560px){
+    .flight-header {padding-block:.5rem;}
+    .flight-deck {padding-bottom:.6rem;}
+    .flight-deck h1 {font-size:1.7rem;}
+    .flight-controls {margin-top:0;}
+    #flightPlay {width:2.9rem;height:2.9rem;}
+    .flight-volume {bottom:.64rem;}
+    .flight-signal,.reading .flight-caption {display:none;}
+    .flight-text {margin:.25rem auto .5rem;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .transmission, .waypoint[aria-current]::after, .flight[open], .flight-plate.visible {animation:none;}
+    .flight-plate {transition:none;}
+    .drift-field {display:none;}
+  }
+  /* Compact laptop heights keep the route and the full first album in view. */
+  @media(min-width:981px) and (max-height:840px) {
+    .app-main {margin-block:.72rem;}
+    .album-tabs {padding:.6rem .76rem;gap:.36rem;}
+    .album-tab {height:clamp(2.85rem,6.6vh,3.8rem);}
+    .track-nav {padding-block:.35rem;}
+    .cover-row {padding:.47rem .64rem;margin-bottom:.3rem;}
+    .cover-row + .track-nav-divider {display:none;}
+    .track-row {padding-block:clamp(.17rem,calc(2.85vh - 17.5px),.55rem);}
+    .sidebar-foot {padding-block:.44rem;}
+    .text-head {padding:.61rem 1rem;}
+    .text-body {padding:.9rem 1.06rem .5rem;}
+    .ao-tagline {font-size:1.04rem; margin-bottom:.72rem;}
+    .ao-intro {padding-left:.76rem; font-size:1rem; line-height:1.34; margin-bottom:.85rem;}
+    .ao-meta {gap:.67rem .6rem;padding:.74rem 0;}
+    .ao-meta span {margin-top:.16rem;}
+    .saga-chart {margin-top:.75rem;padding-bottom:0;}
+    .chart-field {margin-top:.5rem;max-width:25.5rem;margin-inline:auto;}
+    .cover-bottom {padding-block:1.12rem;}
+    .cover-eyebrow {font-size:.68rem;}
+    .cover-tagline {font-size:.73rem;}
+    .cover-pulse {margin-top:.48rem;}
+  }
+  @media(min-width:981px) and (max-width:1150px) {
+    .app-main {--rail-w:2rem;}
+    .text-head {padding-inline:.72rem;gap:.44rem;}
+    .text-head .th-title {font-size:1.16rem;}
+    .text-body {padding-inline:.82rem;}
+    .chart-head {gap:.3rem;letter-spacing:.07em;}
+    .chart-hint {font-size:.65rem;letter-spacing:.04em;}
+    .cover-title {font-size:clamp(1.7rem,9cqw,2.38rem);}
+    .cover-title.long {font-size:1.49rem;}
+  }
+  @media(min-width:981px) and (min-height:841px) {
+    .chart-field {max-width:32rem;margin-inline:auto;}
+    .track-row {padding-block:clamp(.4rem,calc(2.5vh - 14px),.78rem);}
+  }
+  .flight-header .view-btn:hover, .flight-header .view-btn[aria-expanded=true] {border-color:var(--accent); background:color-mix(in srgb,var(--accent) 25%,#030714dd);}
+  .flight-deck {flex:none;}
+  @media(max-width:365px) {
+    .flight-brand .topbar-title {display:none;}
+    .flight-controls {gap:.7rem;}
+    .flight-volume {right:.15rem;}
+  }
+  @media(min-width:981px) and (max-height:720px) {
+    .text-body:has(.saga-chart) .ao-tagline {display:none;}
+    .text-body:has(.saga-chart) .ao-intro {line-height:1.32;}
+    .app-main {margin-block:.5rem;}
+    .album-tabs {padding-block:.45rem;}
+    .sidebar-foot {padding-block:.33rem;}
+    .track-row {padding-block:.15rem;}
+  }
 </style>
 </head>
 <body data-album="1">
@@ -1866,11 +2225,27 @@
 
   <div class="topbar">
     <div class="topbar-brand">
-      <div class="topbar-title">Aether Odyssey</div>
-      <div class="topbar-sub">Wondu // Complete Saga Archive</div>
+      <svg class="insignia" viewBox="0 0 46 44" fill="none" aria-hidden="true">
+        <circle cx="23" cy="22" r="16.5" stroke="currentColor" stroke-width=".9" stroke-dasharray="27 4 2 4 21 5 2 4 22 5 2 5"/>
+        <path fill="currentColor" d="M23 1 36 36 23 25 10 36zm0 11-5 15 5-5 5 5z" fill-rule="evenodd"/>
+        <path stroke="currentColor" stroke-width="1.25" d="M31 13C48 7 47 15 26 26S-5 36 10 24M23 32v10"/>
+      </svg>
+      <div>
+        <div class="topbar-title">Aether Odyssey</div>
+        <div class="topbar-sub">Wondu // Complete Saga Archive</div>
+      </div>
     </div>
-    <div class="topbar-stamp" id="topbarStamp"><span class="stamp-full">⊙ CLASSIFICATION: MISSION ARCHIVE ⊙</span><span class="stamp-short">MISSION ARCHIVE</span></div>
-    <button class="fullscreen-btn" id="fullscreenBtn" title="Toggle fullscreen">⛶</button>
+    <div class="topbar-stamp" id="topbarStamp">
+      <svg viewBox="0 0 32 26" width="32" height="26" aria-hidden="true"><path d="M1 13h7l3-6 4 16 4-21 4 15 2-4h6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg>
+      <span>Mission Archive</span>
+    </div>
+    <div class="view-actions">
+      <button type="button" class="view-btn" id="enterFlight" aria-haspopup="dialog" title="Open immersive player">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M17 6c9-3 6 3-3 8S-3 20 5 12"/><path d="M10 9v6l5-3z" fill="currentColor" stroke="none"/></svg>
+        Immersive
+      </button>
+      <button type="button" class="fullscreen-btn" id="fullscreenBtn" title="Toggle fullscreen" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+    </div>
   </div>
 
   <div class="app-main" data-view="tracks">
@@ -1892,6 +2267,7 @@ Music is provided for personal listening. Please contact Wondu for permission to
       <div class="album-fade panel-album-fade" aria-hidden="true"></div>
       <div class="cover-pane-inner" id="coverPaneInner">
         <div class="cover-img-wrap">
+          <canvas class="drift-field" id="driftField" aria-hidden="true"></canvas>
           <div class="cover-backdrop" id="coverBackdrop" aria-hidden="true"></div>
           <img class="cover-img" id="coverImg" src="" alt="">
           <div class="cover-fallback" id="coverFallback" style="display:none;"></div>
@@ -1921,7 +2297,7 @@ Music is provided for personal listening. Please contact Wondu for permission to
             <button type="button" class="mp-btn" id="npNext" title="Next track" aria-label="Next track"><span class="icon icon-tri-right"></span></button>
           </div>
           <div class="np-seek">
-            <input type="range" class="mp-progress" id="npProgress" min="0" max="100" value="0" aria-label="Seek">
+            <input type="range" class="mp-progress" id="npProgress" step="0.05" min="0" max="100" value="0" aria-label="Seek">
             <span class="np-time" id="npTime">0:00 / 0:00</span>
           </div>
         </div>
@@ -1935,8 +2311,10 @@ Music is provided for personal listening. Please contact Wondu for permission to
       <div class="text-pane-inner" id="textPaneInner">
         <div class="text-head">
           <button class="text-nav-btn" id="prevBtn" title="Previous track"><span class="icon icon-tri-left"></span></button>
-          <div class="th-num" id="thNum">// TRACK_01</div>
-          <div class="th-title" id="thTitle">The Signal</div>
+          <div class="th-copy">
+            <div class="th-num" id="thNum">// TRACK_01</div>
+            <div class="th-title" id="thTitle">The Signal</div>
+          </div>
           <div class="th-badge" id="thBadge" style="display:none;">INSTRUMENTAL</div>
           <button class="text-nav-btn th-play-btn" id="thPlayBtn" title="Play this track"><span class="icon icon-tri-right"></span></button>
           <button class="text-nav-btn" id="nextBtn" title="Next track"><span class="icon icon-tri-right"></span></button>
@@ -1959,7 +2337,7 @@ Music is provided for personal listening. Please contact Wondu for permission to
       </div>
       <button type="button" class="mp-expand" id="mpExpand" title="Now Playing" aria-label="Open Now Playing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14.5 L12 8.5 L18 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-    <input type="range" class="mp-progress" id="mpProgress" min="0" max="100" value="0">
+    <input type="range" class="mp-progress" id="mpProgress" aria-label="Seek" step="0.05" min="0" max="100" value="0">
     <span class="mp-time" id="mpTime">0:00 / 0:00</span>
     <div class="mp-volume">
       <button class="mp-btn mp-vol-btn" id="mpMute" title="Mute / Unmute">🔊</button>
@@ -1973,6 +2351,43 @@ Music is provided for personal listening. Please contact Wondu for permission to
     <button type="button" class="mobile-tab-btn" role="tab" aria-selected="false" data-view="lyrics"><svg class="mtb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="mtb-label">Lyrics</span></button>
   </div>
 </div>
+
+<dialog class="flight" id="flight" aria-label="Immersive player">
+  <div class="flight-scene" aria-hidden="true"><div class="flight-plate"></div><div class="flight-plate"></div></div>
+  <div class="flight-glass" aria-hidden="true"></div>
+  <div class="flight-header">
+    <div class="flight-brand"><span class="topbar-title">Aether Odyssey</span></div>
+    <div class="view-actions">
+      <button class="view-btn" type="button" id="flightWords" aria-expanded="false" aria-controls="flightText">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 10h14M3 15h18M3 20h12"/></svg>
+        <span>Lyrics</span>
+      </button>
+      <button class="view-btn" type="button" id="exitFlight" aria-label="Exit immersive player">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg>Exit
+      </button>
+    </div>
+  </div>
+  <section class="flight-text" id="flightText" tabindex="0" aria-label="Track lyrics and story" hidden></section>
+  <section class="flight-deck">
+    <div class="flight-caption" id="flightCaption"></div>
+    <h1 id="flightTitle"></h1>
+    <div class="flight-signal" id="flightSignal"></div>
+    <div class="flight-seek">
+      <span id="flightTime">0:00</span>
+      <input type="range" min="0" max="100" step="0.05" id="flightPosition" aria-label="Seek in track" value="0">
+      <span id="flightDuration">0:00</span>
+    </div>
+    <div class="flight-controls">
+      <button type="button" class="mp-btn" id="flightPrev" aria-label="Previous track" title="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14"/><path d="m19 5-11 7 11 7z" fill="currentColor"/></svg></button>
+      <button type="button" class="mp-btn" id="flightPlay" aria-label="Play" title="Play"><span class="icon icon-tri-right"></span></button>
+      <button type="button" class="mp-btn" id="flightNext" aria-label="Next track" title="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14"/><path d="m5 5 11 7-11 7z" fill="currentColor"/></svg></button>
+    </div>
+  </section>
+  <div class="flight-volume">
+    <button type="button" class="mp-btn" id="flightMute" aria-label="Mute"></button>
+    <input type="range" class="mp-vol-slider" min="0" max="100" value="100" id="flightVolume" aria-label="Volume">
+  </div>
+</dialog>
 
 <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" aria-hidden="true">
   <div class="video-modal-backdrop" data-close-video></div>
@@ -3022,8 +3437,9 @@ function initPulseCanvas() {
     } else {
       // idle carrier: gentle standing wave, energy decays toward it
       for (let i = 0; i < POINTS; i++) {
-        const idle = reduce.matches ? 0.06 : 0.05 + 0.04 * (Math.sin(pulseT * 1.2 + i * 0.35) * 0.5 + 0.5);
-        level[i] += (idle - level[i]) * 0.12;
+        const amp = Math.exp(-i*.043);
+        const idle = reduce.matches ? .14 : .065 + amp * (.19 + .18*Math.cos(pulseT*1.1+i*.36) + .11*Math.sin(pulseT*1.5-i*.92));
+        level[i] += (idle - level[i]) * (reduce.matches ? 1 : .12);
         peak[i] = Math.max(level[i], peak[i] - 0.02);
       }
     }
@@ -3054,7 +3470,7 @@ function initPulseCanvas() {
     const c = readColors(now);
     const cy = Math.round(H * 0.58) + 0.5;
     const ampUp = H * 0.4, ampDown = H * 0.26;
-    sample(playing);
+    sample(playing && !reduce.matches);
 
     ctx.clearRect(0, 0, W, H);
     // backing plate (keeps it readable over any artwork), edge-faded
@@ -3092,7 +3508,7 @@ function initPulseCanvas() {
     ctx.shadowBlur = 0;
 
     // peak-hold star dots
-    if (playing) {
+    if (playing && !reduce.matches) {
       ctx.fillStyle = c.pale;
       for (let i = 1; i < POINTS; i += 2) {
         if (peak[i] - level[i] < 0.03) continue;
@@ -3106,7 +3522,7 @@ function initPulseCanvas() {
     }
 
     // oscilloscope trace (live waveform) threading through the ribbon
-    if (playing && waveData) {
+    if (playing && waveData && !reduce.matches) {
       analyser.getByteTimeDomainData(waveData);
       ctx.strokeStyle = '#ffffff'; ctx.globalAlpha = 0.4; ctx.lineWidth = 1;
       ctx.beginPath();
@@ -3137,7 +3553,7 @@ function initPulseCanvas() {
 
     // tiny readouts
     if (H >= 40) {
-      ctx.font = '8px "Share Tech Mono", monospace'; ctx.textBaseline = 'top';
+      ctx.font = '11px "Share Tech Mono", monospace'; ctx.textBaseline = 'top';
       ctx.fillStyle = c.accent; ctx.globalAlpha = 0.75;
       ctx.textAlign = 'left'; ctx.fillText(playing ? '◆ SIGNAL LOCK' : '◇ CARRIER', W * 0.08, 2);
       let e = 0; for (let i = 0; i < POINTS; i++) e += level[i];
@@ -3150,8 +3566,10 @@ function initPulseCanvas() {
     pulseAnim = null;
     if (document.hidden) return;
     const playing = isPlaying();
-    const animate = !reduce.matches && (playing || now < settleUntil);
-    if (now - lastFrame >= 33 || !animate) {     // ~30fps cap
+    const carrierVisible = canvas.closest('dialog[open]') ||
+      (window.innerWidth > 980 ? !appMainEl.hasAttribute('data-cover-collapsed') : appMainEl.dataset.view==='cover');
+    const animate = !reduce.matches && (playing || carrierVisible || now < settleUntil);
+    if (now - lastFrame >= (playing ? 33 : 65) || !animate) {     // ~30fps cap
       lastFrame = now;
       pulseT += 0.06;
       draw(now);
@@ -3168,6 +3586,7 @@ function initPulseCanvas() {
   audioPlayer.addEventListener('timeupdate', () => { if (reduce.matches) kick(0); });   // keep playhead current
   document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(600); });
   new MutationObserver(() => kick(900)).observe(document.body, { attributes: true, attributeFilter: ['data-album'] });
+  new MutationObserver(() => kick(300)).observe(appMainEl,{attributes:true,attributeFilter:['data-view','data-cover-collapsed']});
   if (reduce.addEventListener) reduce.addEventListener('change', () => kick(300));
   window.addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(() => resize()).observe(canvas);
@@ -3212,6 +3631,10 @@ function artworkUrl(src) {
   return src.replace(/\.(webp|jpg)$/, '.mobile.webp');
 }
 
+function shortTitle(num) {
+  return ({5:'Cosmic Throne I',6:'Cosmic Throne II'})[num] || ALBUMS[num].title;
+}
+
 function renderAlbumTabs() {
   const el = document.getElementById('albumTabs');
   bindAlbumStripFocus(el);
@@ -3227,9 +3650,10 @@ function renderAlbumTabs() {
       const btn = document.createElement('button');
       btn.className = 'album-tab';
       btn.dataset.album = String(num);
+      btn.title = meta.title;
       btn.type = 'button';
       btn.style.setProperty('--tab-cover', `url('${meta.cover.replace(/\.webp$/, '.thumb.webp')}')`);
-      btn.innerHTML = `<span class="num">${meta.roman}</span><span class="title-text">${meta.title}</span>`;
+      btn.innerHTML = `<span class="num">${meta.roman}</span><span class="title-text">${shortTitle(num)}</span>`;
       btn.setAttribute('aria-label', 'Album ' + meta.roman + ': ' + meta.title);
       btn.addEventListener('click', () => selectAlbum(num));
       track.appendChild(btn);
@@ -3238,6 +3662,7 @@ function renderAlbumTabs() {
   }
   buttons.forEach(btn => {
     const num = btn.dataset.album;
+    btn.setAttribute('aria-pressed',String(String(state.album) === num));
     btn.className = 'album-tab' + (String(state.album) === num ? ' active-' + num : '');
   });
   // First paint centers instantly. Later album changes glide.
@@ -3344,8 +3769,17 @@ function renderTrackNav() {
 
   const coverRow = document.createElement('div');
   coverRow.className = 'cover-row' + (state.track === -1 ? ' active' : '');
-  coverRow.innerHTML = `<span class="c-icon">⬢</span><span class="c-label">Album Cover</span>`;
-  coverRow.addEventListener('click', () => selectTrack(-1));
+  coverRow.innerHTML = `<span class="c-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" width="17" height="17" aria-hidden="true"><path d="M10 1 18 5.5V14.5L10 19 2 14.5V5.5Z"/><circle cx="10" cy="10" r="3.5"/></svg></span><span class="c-label">Album Cover</span>`;
+  coverRow.setAttribute('role','button');
+  coverRow.tabIndex = 0;
+  coverRow.addEventListener('click', () => {
+    selectTrack(-1);
+    if (window.innerWidth <= 980) setMobileView('cover');
+    else root.querySelector('.cover-row')?.focus({preventScroll:true});
+  });
+  coverRow.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); coverRow.click(); }
+  });
   el.appendChild(coverRow);
 
   const divider = document.createElement('div');
@@ -3372,6 +3806,7 @@ function renderTrackNav() {
     const row = document.createElement('div');
     row.className = 'track-row' + (i === state.track ? ' active' : '');
     row.dataset.idx = i;
+    row.title = t.title;
     const displayTitle = t.title.replace('(Orchestral Echo)', '(OE)');
     row.innerHTML = `
       <button class="row-play-btn" title="Play ${t.title}"><span class="icon icon-tri-right"></span></button>
@@ -3381,6 +3816,16 @@ function renderTrackNav() {
       ${t.instrumental ? '<span class="t-inst">INST</span>' : ''}
     `;
     row.addEventListener('click', () => selectTrack(i));
+    const name = row.querySelector('.t-title');
+    name.setAttribute('role','button');
+    name.tabIndex=0;
+    name.addEventListener('keydown',e=>{
+      if(e.key==='Enter'||e.key===' '){
+        e.preventDefault();
+        name.click();
+        root.querySelector('[data-idx="'+i+'"] .t-title')?.focus({preventScroll:true});
+      }
+    });
     const vBtn = row.querySelector('.row-video-btn');
     if (vBtn) vBtn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -3433,7 +3878,9 @@ function renderCover() {
     echoBadge.textContent = '';
     echoBadge.style.display = 'none';
   }
-  document.getElementById('coverTitle').textContent = track ? track.title : meta.title;
+  const heading = document.getElementById('coverTitle');
+  heading.textContent = track ? track.title : meta.title;
+  heading.classList.toggle('long',heading.textContent.length>16);
   document.getElementById('coverTagline').textContent = meta.tagline;
   document.getElementById('coverSongNote').textContent = track ? (track.note || '') : '';
 
@@ -3535,6 +3982,160 @@ function startCoverCrossfade(src) {
 }
 
 // ── RENDER: TEXT PANE ──
+// ── Saga map. The six stops follow the albums, from Earth to the merged Signal. ──
+const sagaStops = [
+  { x: 55,  y: 137, r: 23, tag: 'Earth',     color: '#58bbff' },
+  { x: 122, y: 68,  r: 12, tag: 'Drift',     color: '#cc9eff' },
+  { x: 190, y: 115, r: 19, tag: 'Elysium',   color: '#58ebba' },
+  { x: 262, y: 54,  r: 14, tag: 'Pantheon',  color: '#ffcb65' },
+  { x: 312, y: 149, r: 14, tag: 'War',       color: '#ff776a' },
+  { x: 371, y: 83,  r: 11, tag: 'Beyond',    color: '#e8f4ff' }
+];
+let chartPlate;
+function paintChart(canvas) {
+  // A fixed seed keeps the chart in place when changing chapters.
+  const g = canvas.getContext('2d');
+  if (chartPlate) { g.drawImage(chartPlate, 0, 0); return; }
+  chartPlate = document.createElement('canvas');
+  chartPlate.width = canvas.width;
+  chartPlate.height = canvas.height;
+  let seed = 2147;
+  function random() {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  g.scale(2, 2);
+  function haze(x,y,r,color,alpha) {
+    const grad = g.createRadialGradient(x,y,0,x,y,r);
+    grad.addColorStop(0, color); grad.addColorStop(1, color+'00');
+    g.globalAlpha = alpha; g.fillStyle = grad; g.fillRect(x-r,y-r,2*r,2*r);
+    g.globalAlpha = 1;
+  }
+  function orbital(x,y,a,b,angle,stroke,weight) {
+    g.beginPath(); g.ellipse(x,y,a,b,angle,0,Math.PI*2);
+    g.lineWidth = weight; g.strokeStyle = stroke; g.stroke();
+  }
+  // Diffuse star clouds and a projected survey grid.
+  g.globalCompositeOperation = 'lighter';
+  for(let i=0; i<180; i++){
+    const x = random()*460-20;
+    const y = 172-x*.29+20*Math.sin(x*.04)+(random()-.5)*95;
+    haze(x,y,random()*48+7, i%3 ? '#316bc1' : '#856bac', random()*.06);
+  }
+  g.globalCompositeOperation = 'source-over';
+  g.lineWidth = .55; g.strokeStyle = '#64baff2e'; g.beginPath();
+  for(let x=-300; x<730; x+=24) { g.moveTo(x,0); g.lineTo(x*1.35-90,220); }
+  for(let y=-10; y<250; y+=23) { g.moveTo(0,y); g.lineTo(420,y-25); }
+  g.stroke();
+  orbital(201,112,227,71,-.25,'#7dcfff38',.55);
+  orbital(201,112,272,95,-.25,'#7dcfff29',.55);
+  for(let i=0;i<630;i++) {
+    const x=random()*420, y=random()*220, s=random()**5+.32;
+    g.fillStyle = 'rgba(204,231,255,'+(.18+random()*.72)+')';
+    g.fillRect(x,y,s,s);
+    if(i%52===0) {
+      haze(x,y,6,'#70bcff',.45); g.fillStyle='#ceeaffbd';
+      g.fillRect(x-2,y,4.5,.5); g.fillRect(x,y-2,.5,4.5);
+    }
+  }
+  sagaStops.forEach(({x,y,r,color},i)=>{
+    haze(x,y,3.2*r,color,.19);
+    if(i===1) {
+      // The Aether in transit.
+      g.save(); g.translate(x,y); g.rotate(.95);
+      const plume = g.createLinearGradient(0,5,0,31);
+      plume.addColorStop(0,'#e5beff'); plume.addColorStop(1,'#7744ff00');
+      g.fillStyle=plume; g.beginPath(); g.moveTo(-2,5); g.lineTo(0,31); g.lineTo(2,5); g.fill();
+      g.beginPath(); g.moveTo(0,-12); g.lineTo(7,8); g.lineTo(0,5); g.lineTo(-7,8); g.closePath();
+      g.fillStyle='#ddcaff'; g.fill(); g.strokeStyle='#fff'; g.lineWidth=.8; g.stroke();
+      g.fillStyle='#6359a6'; g.beginPath(); g.moveTo(0,-11); g.lineTo(6,7); g.lineTo(0,4); g.fill();
+      g.restore();
+      return;
+    }
+    if(i===5) {
+      for(let j=0;j<4;j++) orbital(x,y,19-j,5+j,j*.82,color+'a0',.55);
+      haze(x,y,24,color,.64); haze(x,y,9,'#ffffff',1);
+      g.fillStyle='#fff'; g.fillRect(x-1,y-1,2,2);
+      return;
+    }
+    if(i===2) {
+      orbital(x,y,32,12,-.36,'#96fbea96',.6);
+      for(const [dx,dy] of [[28,-14],[-27,15]]) {
+        haze(x+dx,y+dy,4,color,.72); g.fillStyle='#b9ffef';
+        g.beginPath(); g.arc(x+dx,y+dy,1.7,0,Math.PI*2); g.fill();
+      }
+    }
+    if(i===3) orbital(x,y,27,6,-.3,color+'bb',1.8);
+    // Lit limb, textured surface, night side and atmosphere.
+    const grd=g.createRadialGradient(x-r*.44,y-r*.56,.1,x-r*.44,y-r*.56,r*1.65);
+    grd.addColorStop(0,'#ecfaff'); grd.addColorStop(.24,color);
+    grd.addColorStop(.66,'#0c203c'); grd.addColorStop(.92,'#03081b'); grd.addColorStop(1,color);
+    g.save(); g.beginPath(); g.arc(x,y,r,0,Math.PI*2); g.clip();
+    g.fillStyle=grd; g.fillRect(x-r,y-r,r*2,r*2);
+    for(let k=0;k<r*85;k++) {
+      const u=random()*2-1, v=random()*2-1;
+      const n=Math.sin(9*u+3*Math.sin(v*4))+Math.sin(12*v+4*u)+Math.cos(22*u-9*v)+random();
+      g.globalAlpha=(.12+random()*.6)*Math.max(0,.68-(u+v)*.6);
+      g.fillStyle=n>1.3 ? '#e8f8ff' : '#011938';
+      g.fillRect(x+u*r,y+v*r,random()*2+.4,random()+.25);
+    }
+    g.restore();
+    orbital(x,y,r,r,0,color,1);
+    g.beginPath(); g.arc(x,y,r,3.05,5.25);
+    g.lineWidth=1.1; g.strokeStyle='#e5fbff'; g.stroke();
+    if(i===3) {
+      g.beginPath(); g.ellipse(x,y,27,6,-.3,0,Math.PI);
+      g.lineWidth=2; g.strokeStyle='#ffecc2'; g.stroke();
+    }
+  });
+  chartPlate.getContext('2d').drawImage(canvas,0,0);
+}
+
+function sagaChart() {
+  const panel = document.createElement('nav');
+  panel.className = 'saga-chart';
+  panel.setAttribute('aria-label','Explore the albums on the saga map');
+  const route = 'M55 137 Q57 56 122 68 T190 115 C215 147 207 51 262 54 S264 170 312 149 Q368 127 371 83';
+  panel.innerHTML = `
+    <div class="chart-head">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 10 5 20 10 15 19zM10 5l5 14"/><circle cx="4" cy="16" r="2"/><circle cx="10" cy="5" r="2"/><circle cx="20" cy="10" r="2"/><circle cx="15" cy="19" r="2"/></svg>
+      <span>Saga map</span><span class="chart-hint"></span>
+    </div>
+    <div class="chart-field">
+      <canvas width="840" height="440" aria-hidden="true"></canvas>
+      <svg viewBox="0 0 420 220" fill="none" aria-hidden="true" class="chart-line">
+        <path d="${route}" stroke="currentColor" stroke-dasharray="3 4" opacity=".7"/>
+        <path d="${route}" class="transmission" stroke="currentColor" pathLength="100" stroke-dasharray="3 97" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </div>`;
+  paintChart(panel.querySelector('canvas'));
+  const field = panel.querySelector('.chart-field');
+  const hint = panel.querySelector('.chart-hint');
+  const describe = n => { hint.textContent = ALBUMS[n].roman + ' // ' + shortTitle(n); };
+  describe(state.album);
+  sagaStops.forEach(({x,y,r,tag,color}, i)=>{
+    const n = i+1, button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'waypoint';
+    button.style.cssText = `left:${x/4.2}%;top:${y/2.2}%;--orbit:${(r+9)/2.1}cqw;--star:${color}`;
+    button.innerHTML = '<span>'+tag+'</span>';
+    button.title = 'Album ' + ALBUMS[n].roman + ' — ' + ALBUMS[n].title;
+    button.setAttribute('aria-label',tag+' · '+button.title);
+    if(n===state.album) button.setAttribute('aria-current','true');
+    for(const ev of ['pointerenter','focus']) button.addEventListener(ev,()=>describe(n));
+    for(const ev of ['pointerleave','blur']) button.addEventListener(ev,()=>describe(state.album));
+    button.addEventListener('click', e=>{
+      if(n===state.album) return;
+      selectAlbum(n);
+      const current = document.querySelector('.waypoint[aria-current]');
+      if(e.detail === 0) current?.focus({preventScroll:true});
+      current?.scrollIntoView({block:'nearest',behavior:'instant'});
+    });
+    field.appendChild(button);
+  });
+  return panel;
+}
+
 function renderText() {
   const meta = ALBUMS[state.album];
   const textRoot = document.getElementById('textBody');
@@ -3547,10 +4148,11 @@ function renderText() {
 
   // ── ALBUM COVER VIEW ──
   if (state.track === -1) {
-    document.getElementById('thNum').textContent = meta.label.replace(/\/\//g, '').trim();
+    document.getElementById('thNum').textContent = '// Album ' + meta.roman + ' of VI';
     document.getElementById('thTitle').textContent = meta.title;
     document.getElementById('thBadge').style.display = 'none';
-    document.getElementById('thPlayBtn').disabled = true;
+    document.getElementById('thPlayBtn').disabled = false;
+    document.getElementById('thPlayBtn').title = 'Play album';
 
     const div = document.createElement('div');
     div.className = 'album-overview';
@@ -3560,13 +4162,14 @@ function renderText() {
       <div class="ao-meta">${meta.meta.map(([k,v]) => `<div>${k}<span>${v}</span></div>`).join('')}</div>
     `;
     body.appendChild(div);
+    body.appendChild(sagaChart());
     refreshPlayingIndicators();
     return;
   }
 
   // ── TRACK VIEW ──
   const track = meta.tracks[state.track];
-  document.getElementById('thNum').textContent = '// TRACK_' + String(state.track+1).padStart(2,'0');
+  document.getElementById('thNum').textContent = '// TRACK_' + String(state.track+1).padStart(2,'0') + (track.instrumental ? ' · INSTRUMENTAL' : '');
   document.getElementById('thTitle').textContent = track.title;
   document.getElementById('thPlayBtn').disabled = false;
   const badge = document.getElementById('thBadge');
@@ -3751,6 +4354,7 @@ function stepTrack(dir) {
 document.getElementById('prevBtn').addEventListener('click', () => stepTrack(-1));
 document.getElementById('nextBtn').addEventListener('click', () => stepTrack(1));
 document.addEventListener('keydown', (e) => {
+  if (e.defaultPrevented || e.target.closest('input, dialog') || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key === 'ArrowRight') stepTrack(1);
   if (e.key === 'ArrowLeft') stepTrack(-1);
 });
@@ -3922,12 +4526,14 @@ function refreshPlayingIndicators() {
     const isThis = isRowPlaying(state.album, idx);
     const nowPlaying = isThis && !audioPlayer.paused;
     row.classList.toggle('playing', nowPlaying);
+    if (btn) btn.title = (nowPlaying ? 'Pause ' : 'Play ') + ALBUMS[state.album].tracks[idx].title;
     if (btn) btn.innerHTML = `<span class="icon ${nowPlaying ? 'icon-pause' : 'icon-tri-right'}"></span>`;
-    if (nowPlaying) row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (nowPlaying && (window.innerWidth>980 || appMainEl.dataset.view==='tracks')) row.scrollIntoView({ behavior: prefersReducedMotion() ? 'instant' : 'smooth', block: 'nearest' });
   });
   const mainBtn = document.getElementById('thPlayBtn');
   if (mainBtn && !mainBtn.disabled) {
     const isThis = isRowPlaying(state.album, state.track);
+    mainBtn.title = state.track<0 ? 'Play album' : (isThis && !audioPlayer.paused ? 'Pause this track' : 'Play this track');
     mainBtn.innerHTML = `<span class="icon ${(isThis && !audioPlayer.paused) ? 'icon-pause' : 'icon-tri-right'}"></span>`;
   }
   const mpBtn = document.getElementById('mpPlayPause');
@@ -3970,7 +4576,7 @@ function syncTransportReadout() {
 audioPlayer.addEventListener('timeupdate', syncTransportReadout);
 
 document.getElementById('thPlayBtn').addEventListener('click', () => {
-  if (state.track === -1) return;
+  if (state.track === -1) { playTrackDirect(state.album,0); return; }
   if (isRowPlaying(state.album, state.track)) togglePlayPause();
   else playTrackDirect(state.album, state.track);
 });
@@ -4028,18 +4634,12 @@ let lastVolume = 1;
 
 audioPlayer.volume = 1;
 
-function updateVolumeIcon() {
-  if (audioPlayer.muted || audioPlayer.volume === 0) mpMuteBtn.textContent = '🔇';
-  else if (audioPlayer.volume < 0.5) mpMuteBtn.textContent = '🔉';
-  else mpMuteBtn.textContent = '🔊';
-}
 
 mpVolumeSlider.addEventListener('input', (e) => {
   const v = e.target.value / 100;
   audioPlayer.volume = v;
   audioPlayer.muted = false;
   if (v > 0) lastVolume = v;
-  updateVolumeIcon();
 });
 
 mpMuteBtn.addEventListener('click', () => {
@@ -4052,7 +4652,6 @@ mpMuteBtn.addEventListener('click', () => {
     audioPlayer.muted = true;
     mpVolumeSlider.value = 0;
   }
-  updateVolumeIcon();
 });
 
 // ── MOBILE TAB BAR ──
@@ -4080,8 +4679,12 @@ function positionVisualizer() {
   const coverImgWrap = document.querySelector('.cover-img-wrap');
   const coverBottom = document.querySelector('.cover-bottom');
   if (!canvas || !coverPane || !coverImgWrap || !coverBottom) return;
+  if (document.getElementById('flight').open) {
+    document.getElementById('flightSignal').appendChild(canvas);
+    return;
+  }
   if (window.innerWidth <= 980) {
-    if (canvas.parentElement !== coverPane) {
+    if (canvas.parentElement !== coverImgWrap.parentElement) {
       coverImgWrap.insertAdjacentElement('afterend', canvas);
     }
   } else {
@@ -4329,6 +4932,7 @@ window.addEventListener('keydown', (e) => {
 
 // ── FULLSCREEN TOGGLE ──
 const fsBtn = document.getElementById('fullscreenBtn');
+fsBtn.hidden = !document.fullscreenEnabled;
 fsBtn.addEventListener('click', () => {
   if (!document.fullscreenElement) {
     document.documentElement.requestFullscreen().catch(err => console.warn('Fullscreen request failed:', err));
@@ -4337,7 +4941,9 @@ fsBtn.addEventListener('click', () => {
   }
 });
 document.addEventListener('fullscreenchange', () => {
-  fsBtn.textContent = document.fullscreenElement ? '⤢' : '⛶';
+  fsBtn.querySelector('path').setAttribute('d',document.fullscreenElement ?
+    'M9 3v6H3m12-6v6h6m-6 12v-6h6M9 21v-6H3' : 'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6');
+  fsBtn.setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Toggle fullscreen');
   fsBtn.title = document.fullscreenElement ? 'Exit fullscreen' : 'Toggle fullscreen';
 });
 
@@ -5011,6 +5617,10 @@ initPulseCanvas();
   });
   // Reduced motion: canvases were cleared by the resize handler, so redraw the static frame
   window.addEventListener('resize', () => { if (FX_REDUCE.matches && ambientActive) ambientLoop(); });
+  FX_REDUCE.addEventListener('change',()=>{
+    stopFx(); syncPlaying();
+    if(ambientActive && !ambientRaf && !document.hidden) ambientLoop();
+  });
 })();
 
 // ── ALIVE COVER: cursor parallax (desktop, fine pointer) ──
@@ -5043,6 +5653,245 @@ initPulseCanvas();
   const reset = () => { if (!enabled()) { tx = ty = cx = cy = 0; wrap.style.setProperty('--par-x', '0px'); wrap.style.setProperty('--par-y', '0px'); } };
   window.addEventListener('resize', reset);
   if (FX_REDUCE.addEventListener) FX_REDUCE.addEventListener('change', reset);
+})();
+
+// Keep the clip control clear of the caption, including wrapped titles and lore.
+new ResizeObserver(([entry])=>{
+  const h=entry.target.offsetHeight;
+  document.getElementById('coverPaneInner').style.setProperty('--caption-height',h+'px');
+}).observe(document.querySelector('.cover-bottom'));
+
+// ── Archive / immersive view. Both use the same audio element, analyser and state. ──
+(function immersiveView() {
+  const get = id => document.getElementById(id);
+  const flight = get('flight'), words = get('flightWords'), text = get('flightText');
+  const scene = flight.querySelector('.flight-scene');
+  const seek = get('flightPosition'), play = get('flightPlay');
+  const plates = flight.querySelectorAll('.flight-plate');
+  const art = document.querySelector('.cover-img-wrap'), dust = get('driftField');
+  const mobile = window.matchMedia('(max-width:980px)');
+  let lastImage = '', plate = 0, sceneId = 0, impulse = 0;
+  let px = 0, py = 0, tx = 0, ty = 0;
+  let bass = 0, speed = 0;
+  const volume = get('flightVolume'), mute = get('flightMute');
+  function syncVolume() {
+    const silent = audioPlayer.muted || audioPlayer.volume === 0;
+    const icon = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="' +
+      (silent ? 'm16 9 6 6m0-6-6 6' : 'M16 8q4 4 0 8m3-11q7 7 0 14') + '"/></svg>';
+    for (const btn of [mute,mpMuteBtn]) {
+      btn.innerHTML = icon;
+      btn.title = silent ? 'Unmute' : 'Mute';
+      btn.setAttribute('aria-label',btn.title);
+    }
+    volume.value = silent ? 0 : Math.round(audioPlayer.volume*100);
+    volume.style.setProperty('--fill',volume.value+'%');
+  }
+  volume.addEventListener('input',()=>{
+    mpVolumeSlider.value = volume.value;
+    mpVolumeSlider.dispatchEvent(new Event('input'));
+    syncVolume();
+  });
+  mute.addEventListener('click',()=>mpMuteBtn.click());
+  audioPlayer.addEventListener('volumechange',syncVolume);
+  syncVolume();
+
+  function transport() {
+    if (!flight.open) return;
+    const active = isRowPlaying(state.album,state.track);
+    const duration = active && Number.isFinite(audioPlayer.duration) ? audioPlayer.duration : 0;
+    const time = duration ? audioPlayer.currentTime : 0;
+    const paused = !active || audioPlayer.paused;
+    play.title = paused ? (state.track<0 ? 'Play album' : 'Play') : 'Pause';
+    play.setAttribute('aria-label',play.title);
+    play.firstElementChild.className = 'icon ' + (paused ? 'icon-tri-right' : 'icon-pause');
+    get('flightPrev').disabled = state.album===MIN_ALBUM && state.track<=0;
+    get('flightNext').disabled = state.album===MAX_ALBUM && state.track===ALBUMS[state.album].tracks.length-1;
+    seek.disabled = !duration;
+    seek.value = duration ? (time/duration)*100 : 0;
+    seek.style.setProperty('--fill',seek.value+'%');
+    get('flightTime').textContent = formatTime(time);
+    get('flightDuration').textContent = formatTime(duration);
+    seek.setAttribute('aria-valuetext',formatTime(time)+' of '+formatTime(duration));
+  }
+  for(const name of ['timeupdate','durationchange','emptied','pause','play','ended','error']) {
+    audioPlayer.addEventListener(name,transport);
+  }
+  function showWords(open) {
+    text.hidden = !open;
+    words.setAttribute('aria-expanded',String(open));
+    flight.classList.toggle('reading',open);
+    if(open) text.focus({preventScroll:true});
+  }
+  words.addEventListener('click',()=>showWords(text.hidden));
+  function refreshScene() {
+    impulse = FX_REDUCE.matches ? 0 : 1;
+    if(!flight.open) return;
+    const meta = ALBUMS[state.album], track = meta.tracks[state.track];
+    const image = artworkUrl(track?.image || ambientThemes[state.album].image);
+    const token = ++sceneId;
+    if(image!==lastImage) {
+      aoPreloadImage(image,'high').then(async ready=>{
+        const src = ready ? image : artworkUrl(ambientThemes[state.album].image);
+        if(!ready) await aoPreloadImage(src);
+        if(token!==sceneId || !flight.open) return;
+        lastImage = src;
+        const next = 1-plate;
+        plates[next].style.backgroundImage = 'url("' + encodeURI(src) + '")';
+        plates[next].classList.add('visible');
+        plates[plate].classList.remove('visible');
+        plate = next;
+      });
+    }
+    get('flightCaption').textContent = 'WONDU  //  ALBUM '+meta.roman +
+      (track ? '  ·  '+shortTitle(state.album)+'  //  TRACK '+String(state.track+1).padStart(2,'0') : ' OF VI');
+    get('flightTitle').textContent = track ? track.title : meta.title;
+    words.querySelector('span').textContent = !track || track.instrumental ? 'Story' : 'Lyrics';
+    text.replaceChildren();
+    for(const node of get('textBody').children) {
+      if(!node.matches('.saga-chart')) text.appendChild(node.cloneNode(true));
+    }
+    text.scrollTop = 0;
+    transport();
+  }
+  // Selection is synchronous. Observing the one render target also covers autoplay.
+  new MutationObserver(refreshScene).observe(get('coverTitle'),{childList:true});
+  get('enterFlight').addEventListener('click',()=>{
+    if(clipVideo.classList.contains('active')) stopCoverClip();
+    if(playingAlbum!==null && !audioPlayer.paused && !isRowPlaying(state.album,state.track)){
+      switchAlbum(playingAlbum,playingIdx);
+    }
+    flight.showModal();
+    flight.insertBefore(dust,flight.querySelector('.flight-glass'));
+    flight.querySelector('.flight-brand').prepend(document.querySelector('.topbar .insignia').cloneNode(true));
+    document.body.classList.add('in-flight');
+    positionVisualizer();
+    refreshScene();
+    startField();
+    play.focus({preventScroll:true});
+  });
+  get('exitFlight').addEventListener('click',()=>flight.close());
+  flight.addEventListener('cancel',e=>{
+    if(!text.hidden){e.preventDefault(); showWords(false); words.focus();}
+  });
+  flight.addEventListener('close',()=>{
+    sceneId++;
+    showWords(false);
+    art.appendChild(dust);
+    document.body.classList.remove('in-flight');
+    flight.querySelector('.insignia')?.remove();
+    lastImage = '';
+    plates.forEach(p=>{p.classList.remove('visible');p.style.backgroundImage='';});
+    positionVisualizer();
+    startField();
+  });
+  play.addEventListener('click',()=>toggleOrPlay(state.album,Math.max(0,state.track)));
+  function step(dir) {
+    let n=state.album,i=state.track+dir;
+    if(i<0){if(n===MIN_ALBUM)return; i=ALBUMS[--n].tracks.length-1;}
+    if(i>=ALBUMS[n].tracks.length){if(n===MAX_ALBUM)return; n++; i=0;}
+    playTrackDirect(n,i);
+  }
+  get('flightPrev').addEventListener('click',()=>step(-1));
+  get('flightNext').addEventListener('click',()=>step(1));
+  seek.addEventListener('input',()=>{
+    if(!seek.disabled) audioPlayer.currentTime = Number(seek.value)/100*audioPlayer.duration;
+    transport();
+  });
+  flight.addEventListener('keydown',e=>{
+    if(e.target.matches('input') || e.altKey || e.ctrlKey || e.metaKey) return;
+    if(e.key==='ArrowRight' || e.key==='ArrowLeft') {
+      e.preventDefault(); step(e.key==='ArrowRight'?1:-1);
+    } else if(e.code==='Space' && !e.target.matches('button') && e.target!==text){
+      e.preventDefault(); play.click();
+    }
+  });
+
+  // One projected dust field follows the artwork into the immersive view.
+  // An album change gives the stars a brief burst of forward speed.
+  const g = dust.getContext('2d');
+  const stars=Array.from({length:360},()=>({
+    x:Math.random()*1.84-.92,y:Math.random()*1.84-.92,z:Math.random()+.035,
+    radius:.35+Math.random()*.84,seed:Math.random()*Math.PI*2
+  }));
+  let w=0,h=0,frame=0,last=0;
+  function fit() {
+    const dpr=Math.min(window.devicePixelRatio || 1,1.5);
+    w=dust.offsetWidth; h=dust.offsetHeight;
+    dust.width=Math.round(w*dpr); dust.height=Math.round(h*dpr);
+    g.setTransform(dpr,0,0,dpr,0,0);
+  }
+  const inView=()=>flight.open || (mobile.matches ? appMainEl.dataset.view==='cover' :
+    !appMainEl.hasAttribute('data-cover-collapsed')) && !clipVideo.classList.contains('active');
+  function draw(t) {
+    frame=0;
+    if(document.hidden || !inView() || FX_REDUCE.matches) return;
+    frame=requestAnimationFrame(draw);
+    if(t-last<32 || !w || !h) return;
+    const dt=Math.min(.06,(t-last)/1000);
+    last=t;
+    g.clearRect(0,0,w,h);
+    const large=flight.open, count=large ? (mobile.matches?185:360) : 150;
+    const theme=ambientThemes[state.album];
+    const colors=['#ecf8ff',ALBUMS[state.album].ice,'rgb('+theme.warm.join(',')+')'];
+    // Read the analyser's shared bins. No extra AudioContext or audio download.
+    let low=0;
+    if(freqData && !audioPlayer.paused) {
+      for(let j=1;j<=6;j++) low+=freqData[j];
+      low=Math.max(0,(low/6-85)/170);
+    }
+    bass+=(low-bass) * (low > bass ? .48 : .12);
+    speed+=(bass-speed)*.072;
+    px+=(tx-px)*.085; py+=(ty-py)*.085;
+    const cx=w*(.5+px*.04),cy=h*((large ? .43 : .5)+py*.045);
+    const drift=(large ? .029 : .019)+speed*.045+impulse*impulse*(large?.95:.48);
+    impulse=Math.max(0,impulse-dt*1.05);
+    if(large) {
+      flight.style.setProperty('--energy',bass.toFixed(2));
+      scene.style.transform='translate3d('+(-px*14)+'px,'+(-py*10)+'px,0)';
+    }
+    for(let i=0;i<count;i++) {
+      const star=stars[i];
+      star.z-=dt*drift;
+      if(star.z<.035){star.z+=1; star.x=Math.random()*1.84-.92;star.y=Math.random()*1.84-.92;}
+      const z=star.z;
+      const x=cx+star.x*w/(z*1.86),y=cy+star.y*h/(z*1.86);
+      if(x<0 || y<0 || x>w || y>h) continue;
+      const s=star.radius*(1.55-z)*(large?1.5:1);
+      const twinkle=.74+.26*Math.sin(star.seed+t*.0015);
+      g.globalAlpha=Math.min(.95,Math.min(1,(1.035-z)*5)*twinkle*(.58+bass*.55+impulse*.5));
+      g.fillStyle=g.strokeStyle=colors[i%3];
+      const trail=Math.min(.26,(impulse*impulse*.11+.004*speed)/z);
+      if(trail>.008) {
+        g.lineWidth=s;
+        g.beginPath();g.moveTo(x,y);g.lineTo(x-(x-cx)*trail,y-(y-cy)*trail);g.stroke();
+      } else {
+        g.beginPath();g.arc(x,y,s,0,Math.PI*2);g.fill();
+        if(s>1.1){g.globalAlpha*=.2;g.beginPath();g.arc(x,y,s*2.7,0,Math.PI*2);g.fill();}
+      }
+    }
+    g.globalAlpha=1;
+  }
+  function startField(){
+    if(frame) cancelAnimationFrame(frame);
+    frame=0; last=performance.now(); fit();
+    if(!FX_REDUCE.matches && !document.hidden && inView()) frame=requestAnimationFrame(draw);
+    else {
+      flight.style.removeProperty('--energy');
+      scene.style.transform='';
+    }
+  }
+  window.addEventListener('pointermove',ev=>{
+    if(ev.pointerType!=='mouse' || FX_REDUCE.matches) return;
+    tx=(ev.clientX/innerWidth-.5)*2;
+    ty=(ev.clientY/innerHeight-.5)*2;
+  },{passive:true});
+  document.addEventListener('visibilitychange',startField);
+  FX_REDUCE.addEventListener('change',startField);
+  new ResizeObserver(startField).observe(dust);
+  const visibility=new MutationObserver(startField);
+  visibility.observe(appMainEl,{attributes:true,attributeFilter:['data-view','data-cover-collapsed']});
+  visibility.observe(clipVideo,{attributes:true,attributeFilter:['class']});
+  startField();
 })();
 </script>
 </body>
